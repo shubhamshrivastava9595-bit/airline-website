@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyVista Airlines | Elevate Your Journey</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for luxury accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040914',
+                            900: '#0A1628',
+                            800: '#112240',
+                            700: '#1D3557',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D4AF37',
+                            600: '#B5952F',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-gold-500 selection:text-navy-950 overflow-x-hidden">
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-navy-950/90 backdrop-blur-md border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo (Customizable) -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="plane" class="w-6 h-6 -rotate-45"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white">SkyVista</span>
+                        <span class="block text-[10px] uppercase tracking-[0.25em] text-gold-400 -mt-1">Airlines</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#booking-widget" onclick="switchWidgetTab('book')" class="text-slate-200 hover:text-gold-400 transition-colors">Book</a>
+                    <a href="#booking-widget" onclick="switchWidgetTab('manage')" class="text-slate-200 hover:text-gold-400 transition-colors">Manage Booking</a>
+                    <a href="#booking-widget" onclick="switchWidgetTab('status')" class="text-slate-200 hover:text-gold-400 transition-colors">Flight Status</a>
+                    <a href="#destinations" class="text-slate-200 hover:text-gold-400 transition-colors">Destinations</a>
+                    <a href="#fleet" class="text-slate-200 hover:text-gold-400 transition-colors">Fleet & Cabins</a>
+                </nav>
+
+                <!-- Loyalty Club & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button id="loyalty-btn" onclick="openLoyaltyModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-500/40 text-gold-400 text-sm font-medium transition-all">
+                        <i data-lucide="crown" class="w-4 h-4"></i>
+                        <span id="loyalty-btn-text" class="hidden sm:inline">VistaClub Login</span>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#booking-widget" onclick="switchWidgetTab('book'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Book a Flight</a>
+            <a href="#booking-widget" onclick="switchWidgetTab('manage'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Manage Booking</a>
+            <a href="#booking-widget" onclick="switchWidgetTab('status'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Flight Status</a>
+            <a href="#destinations" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Destinations</a>
+            <a href="#fleet" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Fleet & Cabins</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION & INTERACTIVE WIDGET ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-navy-950 text-white overflow-visible">
+        <!-- Background Image with Luxury Gradient Overlay -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2074&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/040914/D4AF37?text=SkyVista+Airlines'"
+                 alt="Airplane flying above golden clouds at sunset" 
+                 class="w-full h-full object-cover object-center opacity-40 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-navy-950/80 via-navy-950/60 to-slate-50"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Hero Headlines -->
+            <div class="max-w-3xl mb-10 sm:mb-12 animate-slide-up">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Rated 5-Star Global Luxury Carrier</span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white mb-4">
+                    Beyond Horizons, <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-200 to-gold-500">Crafted for Comfort.</span>
+                </h1>
+                <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    Experience seamless global connectivity across 140+ destinations with award-winning hospitality, private suites, and curated Michelin-inspired dining at 40,000 feet.
+                </p>
+            </div>
+
+            <!-- ==================== MAIN INTERACTIVE BOOKING / MANAGE / STATUS WIDGET ==================== -->
+            <div id="booking-widget" class="bg-white rounded-3xl shadow-2xl shadow-navy-950/20 border border-slate-200/80 text-slate-900 overflow-visible animate-slide-up">
+                <!-- Widget Top Tabs -->
+                <div class="flex border-b border-slate-200 bg-slate-50/80 rounded-t-3xl overflow-x-auto">
+                    <button id="tab-book" onclick="switchWidgetTab('book')" class="flex items-center gap-2.5 px-6 py-4 text-sm font-semibold border-b-2 border-gold-500 text-navy-900 bg-white rounded-tl-3xl whitespace-nowrap transition-all">
+                        <i data-lucide="plane-takeoff" class="w-4 h-4 text-gold-600"></i>
+                        <span>Book Flights</span>
+                    </button>
+                    <button id="tab-manage" onclick="switchWidgetTab('manage')" class="flex items-center gap-2.5 px-6 py-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap transition-all">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        <span>Manage Booking</span>
+                    </button>
+                    <button id="tab-status" onclick="switchWidgetTab('status')" class="flex items-center gap-2.5 px-6 py-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap transition-all">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span>Flight Status</span>
+                    </button>
+                </div>
+
+                <!-- PANEL 1: BOOK FLIGHTS -->
+                <div id="panel-book" class="p-6 sm:p-8">
+                    <!-- Trip Type Toggle & Promo Code -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+                            <button type="button" id="trip-round" onclick="setTripType('round')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all">
+                                Round Trip
+                            </button>
+                            <button type="button" id="trip-oneway" onclick="setTripType('oneway')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all">
+                                One Way
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs text-slate-500">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Zero change fees on Flex & Business fares</span>
+                        </div>
+                    </div>
+
+                    <!-- Search Inputs Grid -->
+                    <form id="flight-search-form" onsubmit="handleFlightSearch(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+                        
+                        <!-- Origin & Destination with Swap Button -->
+                        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-11 gap-2 items-center relative">
+                            <!-- Origin -->
+                            <div class="sm:col-span-5">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">From</label>
+                                <div class="relative">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    <select id="origin-select" class="w-full pl-10 pr-3 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all appearance-none cursor-pointer">
+                                        <option value="DEL" selected>New Delhi (DEL)</option>
+                                        <option value="BOM">Mumbai (BOM)</option>
+                                        <option value="DXB">Dubai (DXB)</option>
+                                        <option value="LHR">London Heathrow (LHR)</option>
+                                        <option value="JFK">New York (JFK)</option>
+                                        <option value="SIN">Singapore (SIN)</option>
+                                        <option value="HND">Tokyo Haneda (HND)</option>
+                                        <option value="CDG">Paris (CDG)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Swap Button -->
+                            <div class="sm:col-span-1 flex justify-center sm:pt-5">
+                                <button type="button" onclick="swapAirports()" title="Swap Origin & Destination" class="p-2.5 rounded-full bg-slate-100 hover:bg-gold-500 hover:text-navy-950 text-navy-900 border border-slate-200 transition-all shadow-sm active:scale-95">
+                                    <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Destination -->
+                            <div class="sm:col-span-5">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">To</label>
+                                <div class="relative">
+                                    <i data-lucide="navigation" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    <select id="destination-select" class="w-full pl-10 pr-3 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all appearance-none cursor-pointer">
+                                        <option value="LHR" selected>London Heathrow (LHR)</option>
+                                        <option value="DEL">New Delhi (DEL)</option>
+                                        <option value="BOM">Mumbai (BOM)</option>
+                                        <option value="DXB">Dubai (DXB)</option>
+                                        <option value="JFK">New York (JFK)</option>
+                                        <option value="SIN">Singapore (SIN)</option>
+                                        <option value="HND">Tokyo Haneda (HND)</option>
+                                        <option value="CDG">Paris (CDG)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Departure & Return Date Pickers -->
+                        <div class="lg:col-span-3 grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Departure</label>
+                                <input type="date" id="depart-date" required class="w-full px-3 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                            </div>
+                            <div id="return-date-container">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Return</label>
+                                <input type="date" id="return-date" class="w-full px-3 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Passengers & Cabin Class Dropdown -->
+                        <div class="lg:col-span-2 relative">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Guests & Cabin</label>
+                            <button type="button" id="pax-cabin-trigger" onclick="togglePaxPopover()" class="w-full px-3.5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-left text-sm font-semibold text-navy-900 hover:bg-white focus:outline-none focus:ring-2 focus:ring-gold-500 flex items-center justify-between transition-all">
+                                <span id="pax-cabin-summary" class="truncate">1 Guest, Economy</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 ml-1"></i>
+                            </button>
+
+                            <!-- Popover -->
+                            <div id="pax-popover" class="hidden absolute right-0 sm:left-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 z-30">
+                                <div class="space-y-4">
+                                    <!-- Adults Counter -->
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-navy-900">Adults</p>
+                                            <p class="text-xs text-slate-500">12+ years</p>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <button type="button" onclick="updatePax('adults', -1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-100 font-bold text-navy-900">-</button>
+                                            <span id="adults-count" class="w-4 text-center text-sm font-bold">1</span>
+                                            <button type="button" onclick="updatePax('adults', 1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-100 font-bold text-navy-900">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Children Counter -->
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-navy-900">Children</p>
+                                            <p class="text-xs text-slate-500">2 - 11 years</p>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <button type="button" onclick="updatePax('children', -1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-100 font-bold text-navy-900">-</button>
+                                            <span id="children-count" class="w-4 text-center text-sm font-bold">0</span>
+                                            <button type="button" onclick="updatePax('children', 1)" class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-100 font-bold text-navy-900">+</button>
+                                        </div>
+                                    </div>
+
+                                    <hr class="border-slate-100">
+
+                                    <!-- Cabin Class -->
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Cabin Class</p>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button type="button" onclick="setCabinClass('Economy')" class="cabin-opt px-3 py-2 rounded-xl text-xs font-semibold border border-navy-900 bg-navy-900 text-white text-left">Economy</button>
+                                            <button type="button" onclick="setCabinClass('Premium Economy')" class="cabin-opt px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-700 hover:border-navy-900 text-left">Premium Eco</button>
+                                            <button type="button" onclick="setCabinClass('Business')" class="cabin-opt px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-700 hover:border-navy-900 text-left">Business</button>
+                                            <button type="button" onclick="setCabinClass('First Class')" class="cabin-opt px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-700 hover:border-navy-900 text-left">First Class</button>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" onclick="togglePaxPopover()" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-xs uppercase tracking-wider transition-colors">
+                                        Confirm Selection
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Search CTA Button -->
+                        <div class="lg:col-span-2">
+                            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2 transition-all active:scale-98">
+                                <i data-lucide="search" class="w-4 h-4"></i>
+                                <span>Search Flights</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PANEL 2: MANAGE BOOKING (Pre-populated sample PNR) -->
+                <div id="panel-manage" class="hidden p-6 sm:p-8">
+                    <div class="max-w-3xl">
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Retrieve Your Itinerary</h3>
+                        <p class="text-sm text-slate-500 mb-5">View your upcoming trip, download boarding passes, or modify seats. Try our pre-filled sample booking below.</p>
+                        
+                        <form onsubmit="handleManageLookup(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                            <div class="sm:col-span-5">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Booking Reference (PNR)</label>
+                                <input type="text" id="manage-pnr" value="SV8492" required maxlength="6" placeholder="e.g. SV8492" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold uppercase tracking-widest text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Passenger Last Name</label>
+                                <input type="text" id="manage-lastname" value="SHARMA" required placeholder="e.g. SHARMA" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold uppercase text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                    <span>Find Booking</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Manage Booking Result Card -->
+                        <div id="manage-result" class="mt-6 p-5 rounded-2xl bg-slate-50 border border-slate-200 hidden animate-fade-in">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: FLIGHT STATUS CHECKER -->
+                <div id="panel-status" class="hidden p-6 sm:p-8">
+                    <div class="max-w-3xl">
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Real-Time Flight Tracker</h3>
+                        <p class="text-sm text-slate-500 mb-5">Check live departure, arrival, gate, and terminal updates across our network.</p>
+                        
+                        <form onsubmit="handleStatusLookup(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                            <div class="sm:col-span-5">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Flight Number</label>
+                                <select id="status-flight-select" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                    <option value="SV-101">SV-101 (New Delhi → London)</option>
+                                    <option value="SV-204">SV-204 (Mumbai → Dubai)</option>
+                                    <option value="SV-418">SV-418 (New Delhi → New York)</option>
+                                    <option value="SV-702">SV-702 (Singapore → Tokyo)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Date</label>
+                                <input type="date" id="status-date" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="radar" class="w-4 h-4 text-gold-400"></i>
+                                    <span>Check Status</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Flight Status Result -->
+                        <div id="status-result" class="mt-6 p-5 rounded-2xl bg-navy-900 text-white border border-navy-800 hidden animate-fade-in">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED DESTINATIONS SECTION ==================== -->
+    <section id="destinations" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Curated Escapes</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">Explore Signature Destinations</h2>
+                <p class="text-slate-600 mt-2 max-w-xl">Discover exclusive seasonal fares from New Delhi (DEL) & Mumbai (BOM) to iconic global capitals.</p>
+            </div>
+
+            <!-- Region Filter Pills -->
+            <div class="flex flex-wrap gap-2" id="region-filters">
+                <button onclick="filterDestinations('All')" class="region-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-all">All Regions</button>
+                <button onclick="filterDestinations('Domestic')" class="region-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all">Domestic</button>
+                <button onclick="filterDestinations('Asia')" class="region-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all">Asia & Middle East</button>
+                <button onclick="filterDestinations('Europe')" class="region-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all">Europe</button>
+                <button onclick="filterDestinations('Americas')" class="region-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all">Americas</button>
+            </div>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div id="destinations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Cards injected via JS -->
+        </div>
+    </section>
+
+    <!-- ==================== FLEET & CABIN EXPERIENCE SHOWCASE ==================== -->
+    <section id="fleet" class="py-16 sm:py-24 bg-navy-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">The SkyVista Standard</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Next-Generation Fleet & Cabins</h2>
+                <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                    Step aboard our ultra-quiet Boeing 787-9 Dreamliners and Airbus A350-1000 flagships. Compare our four distinct travel experiences.
+                </p>
+            </div>
+
+            <!-- Cabin Class Selector Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="selectCabinShowcase('First Class')" class="showcase-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-gold-500 text-navy-950 transition-all">First Class Suites</button>
+                <button onclick="selectCabinShowcase('Business')" class="showcase-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">Business Studio</button>
+                <button onclick="selectCabinShowcase('Premium Economy')" class="showcase-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">Premium Economy</button>
+                <button onclick="selectCabinShowcase('Economy')" class="showcase-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">Economy Delight</button>
+            </div>
+
+            <!-- Active Cabin Showcase Card -->
+            <div id="cabin-showcase-card" class="bg-navy-900 rounded-3xl border border-white/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl">
+                <!-- Content dynamically updated -->
+            </div>
+
+            <!-- Modern Fleet Strip -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
+                    <div class="p-3 rounded-xl bg-gold-500/20 text-gold-400 shrink-0">
+                        <i data-lucide="plane" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">Airbus A350-1000</h4>
+                        <p class="text-xs text-gold-400 font-medium mb-1">Ultra-Long Haul Flagship</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">25% lower fuel burn, circadian LED mood lighting, and whisper-quiet cabins for intercontinental routes.</p>
+                    </div>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
+                    <div class="p-3 rounded-xl bg-gold-500/20 text-gold-400 shrink-0">
+                        <i data-lucide="wind" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">Boeing 787-9 Dreamliner</h4>
+                        <p class="text-xs text-gold-400 font-medium mb-1">Global Trunk Routes</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">Electro-dimmable oversized windows, higher cabin humidity, and turbulence-dampening sensors.</p>
+                    </div>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
+                    <div class="p-3 rounded-xl bg-gold-500/20 text-gold-400 shrink-0">
+                        <i data-lucide="wifi" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">Airbus A321neo XLR</h4>
+                        <p class="text-xs text-gold-400 font-medium mb-1">Regional & Domestic Express</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">High-speed Ka-band satellite Wi-Fi gate-to-gate with lie-flat Business seats on select routes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 border-t border-white/10 text-slate-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center text-navy-950">
+                            <i data-lucide="plane" class="w-5 h-5 -rotate-45"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold">SkyVista Airlines</span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        Connecting people, cultures, and economies with precision hospitality and sustainable aviation innovation.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#booking-widget" class="hover:text-gold-400 transition-colors">Book a Flight</a></li>
+                        <li><a href="#destinations" class="hover:text-gold-400 transition-colors">Route Map & Destinations</a></li>
+                        <li><a href="#fleet" class="hover:text-gold-400 transition-colors">Cabin Experience</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-3">Travel Information</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>Baggage Allowance & Guidelines</li>
+                        <li>VistaClub Tier Benefits</li>
+                        <li>Chauffeur-Drive & Lounge Access</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-3">24/7 Concierge</h4>
+                    <p class="text-xs mb-2">Global Toll-Free: <span class="text-white font-semibold">+1 (800) 555-VISTA</span></p>
+                    <p class="text-xs">concierge@skyvista-airlines.com</p>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+                <p>&copy; 2026 SkyVista Airlines Ltd. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <span>Privacy Policy</span>
+                    <span>Conditions of Carriage</span>
+                    <span>Cookie Settings</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLIGHT SEARCH & CHECKOUT DRAWER / MODAL ==================== -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col animate-slide-up">
+            
+            <!-- Modal Header with Step Progress -->
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-gold-400 font-semibold uppercase tracking-wider">
+                        <span id="modal-route-badge">DEL → LHR</span>
+                        <span>•</span>
+                        <span id="modal-meta-badge">1 Guest • Economy</span>
+                    </div>
+                    <h3 id="modal-step-title" class="text-lg sm:text-xl font-bold mt-0.5">Select Your Flight</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Close">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Step Indicator Bar -->
+            <div class="bg-slate-100 px-6 py-2.5 border-b border-slate-200 flex items-center justify-between text-xs font-semibold shrink-0">
+                <div id="step-ind-1" class="flex items-center gap-1.5 text-navy-900">
+                    <span class="w-5 h-5 rounded-full bg-navy-900 text-white flex items-center justify-center text-[10px]">1</span>
+                    <span>Flights</span>
+                </div>
+                <div class="h-px bg-slate-300 flex-1 mx-3"></div>
+                <div id="step-ind-2" class="flex items-center gap-1.5 text-slate-400">
+                    <span class="w-5 h-5 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center text-[10px]">2</span>
+                    <span>Seats</span>
+                </div>
+                <div class="h-px bg-slate-300 flex-1 mx-3"></div>
+                <div id="step-ind-3" class="flex items-center gap-1.5 text-slate-400">
+                    <span class="w-5 h-5 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center text-[10px]">3</span>
+                    <span>Passenger</span>
+                </div>
+                <div class="h-px bg-slate-300 flex-1 mx-3"></div>
+                <div id="step-ind-4" class="flex items-center gap-1.5 text-slate-400">
+                    <span class="w-5 h-5 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center text-[10px]">4</span>
+                    <span>Boarding Pass</span>
+                </div>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div id="booking-modal-body" class="p-6 overflow-y-auto flex-1 space-y-6">
+                <!-- Step 1, 2, 3, or 4 rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VISTACLUB LOYALTY LOGIN MODAL ==================== -->
+    <div id="loyalty-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-slide-up">
+            <div class="bg-gradient-to-br from-navy-900 to-navy-950 p-6 text-white relative">
+                <button onclick="closeLoyaltyModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400 mb-3">
+                    <i data-lucide="crown" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold">VistaClub Loyalty</h3>
+                <p class="text-xs text-slate-300 mt-1">Sign in to earn Avios Miles, unlock lounge access, and enjoy complimentary cabin upgrades.</p>
+            </div>
+            
+            <form id="loyalty-form" onsubmit="handleLoyaltyLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Member ID or Email</label>
+                    <input type="text" id="loyalty-user" value="Aarav Sharma (VC-99281)" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Password</label>
+                    <input type="password" value="••••••••••••" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/20 transition-all">
+                    Sign In to VistaClub
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // ==================== DATA & STATE ====================
+        const AIRPORTS = {
+            DEL: { city: "New Delhi", name: "Indira Gandhi Intl", terminal: "T3" },
+            BOM: { city: "Mumbai", name: "Chhatrapati Shivaji Intl", terminal: "T2" },
+            DXB: { city: "Dubai", name: "Dubai International", terminal: "T1" },
+            LHR: { city: "London", name: "London Heathrow", terminal: "T5" },
+            JFK: { city: "New York", name: "John F. Kennedy Intl", terminal: "T4" },
+            SIN: { city: "Singapore", name: "Changi Airport", terminal: "T3" },
+            HND: { city: "Tokyo", name: "Haneda International", terminal: "T3" },
+            CDG: { city: "Paris", name: "Charles de Gaulle", terminal: "T2E" }
+        };
+
+        const DESTINATIONS_DATA = [
+            {
+                code: "LHR",
+                city: "London",
+                country: "United Kingdom",
+                region: "Europe",
+                price: 680,
+                duration: "9h 30m",
+                tag: "Non-Stop Daily",
+                image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                code: "DXB",
+                city: "Dubai",
+                country: "United Arab Emirates",
+                region: "Asia",
+                price: 290,
+                duration: "3h 45m",
+                tag: "A350 Flagship",
+                image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                code: "JFK",
+                city: "New York",
+                country: "United States",
+                region: "Americas",
+                price: 940,
+                duration: "15h 15m",
+                tag: "Ultra Long Haul",
+                image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                code: "HND",
+                city: "Tokyo",
+                country: "Japan",
+                region: "Asia",
+                price: 610,
+                duration: "7h 50m",
+                tag: "Seasonal Offer",
+                image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                code: "BOM",
+                city: "Mumbai",
+                country: "India",
+                region: "Domestic",
+                price: 95,
+                duration: "2h 10m",
+                tag: "Hourly Shuttle",
+                image: "https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                code: "CDG",
+                city: "Paris",
+                country: "France",
+                region: "Europe",
+                price: 650,
+                duration: "9h 15m",
+                tag: "Romantic Escape",
+                image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                code: "SIN",
+                city: "Singapore",
+                country: "Singapore",
+                region: "Asia",
+                price: 340,
+                duration: "5h 40m",
+                tag: "Business Favorite",
+                image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                code: "DEL",
+                city: "New Delhi",
+                country: "India",
+                region: "Domestic",
+                price: 89,
+                duration: "2h 05m",
+                tag: "Capital Hub",
+                image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        const CABIN_SHOWCASE_DATA = {
+            "First Class": {
+                title: "The Royal SkySuite",
+                subtitle: "Private enclosed suite with sliding doors, 32-inch 4K cinema, and à la carte caviar & fine dining.",
+                aircraft: "Boeing 787-9 & Airbus A350-1000",
+                seatPitch: "82-inch Full Flat Bed",
+                baggage: "2 x 32kg Checked + Chauffeur",
+                perks: ["Floor-to-ceiling privacy doors", "On-demand Michelin-curated dining", "Bvlgari amenity kit & cashmere duvet", "Private First Class Spa Lounge access"],
+                image: "https://images.unsplash.com/photo-1540339832862-474599807836?auto=format&fit=crop&w=1000&q=80"
+            },
+            "Business": {
+                title: "Horizon Business Studio",
+                subtitle: "Direct aisle access for every guest with 180-degree lie-flat beds and bespoke privacy dividers.",
+                aircraft: "Airbus A350-1000 / B787-9 / A321XLR",
+                seatPitch: "78-inch Lie-Flat Bed",
+                baggage: "2 x 32kg Checked + Fast Track",
+                perks: ["1-2-1 herringbone direct aisle access", "18.5-inch HD touchscreen & noise-cancelling headphones", "Dine-anytime multi-course menu", "Complimentary global lounge entry"],
+                image: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1000&q=80"
+            },
+            "Premium Economy": {
+                title: "Vista Plus Cabin",
+                subtitle: "Generous recline, dedicated cabin crew, and elevated dining in an intimate quiet zone.",
+                aircraft: "Boeing 787-9 & Airbus A350-1000",
+                seatPitch: "38-inch Pitch / 8-inch Recline",
+                baggage: "2 x 23kg Checked + Priority Boarding",
+                perks: ["Plush leather seats with calf rests", "Welcome sparkling beverage & chinaware dining", "13.3-inch 4K personal entertainment screen", "Priority check-in and baggage delivery"],
+                image: "https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&w=1000&q=80"
+            },
+            "Economy": {
+                title: "Economy Delight",
+                subtitle: "Ergonomically sculpted seating with adjustable winged headrests and complimentary gourmet meals.",
+                aircraft: "All SkyVista Fleet",
+                seatPitch: "32-inch Ergonomic Pitch",
+                baggage: "1 x 23kg Checked + 7kg Cabin",
+                perks: ["4-way adjustable leather headrest", "1,500+ hours of movies & live sports", "Complimentary hot meals & beverages", "USB-C fast charging at every seat"],
+                image: "https://images.unsplash.com/photo-1556388158-158ea5ccacbd?auto=format&fit=crop&w=1000&q=80"
+            }
+        };
+
+        const CABIN_MULTIPLIERS = {
+            "Economy": 1,
+            "Premium Economy": 1.65,
+            "Business": 3.2,
+            "First Class": 5.4
+        };
+
+        const FLIGHT_STATUS_DB = {
+            "SV-101": { number: "SV-101", from: "DEL", to: "LHR", depSched: "02:15", depEst: "02:15", arrSched: "07:15", arrEst: "07:05", status: "ON TIME", gate: "A14", aircraft: "Airbus A350-1000", color: "emerald" },
+            "SV-204": { number: "SV-204", from: "BOM", to: "DXB", depSched: "10:30", depEst: "10:30", arrSched: "12:15", arrEst: "12:10", status: "BOARDING", gate: "B08", aircraft: "Boeing 787-9", color: "amber" },
+            "SV-418": { number: "SV-418", from: "DEL", to: "JFK", depSched: "01:40", depEst: "01:40", arrSched: "07:25", arrEst: "07:20", status: "IN FLIGHT", gate: "A02", aircraft: "Airbus A350-1000", color: "sky" },
+            "SV-702": { number: "SV-702", from: "SIN", to: "HND", depSched: "14:00", depEst: "14:00", arrSched: "21:50", arrEst: "21:50", status: "SCHEDULED", gate: "C19", aircraft: "Boeing 787-9", color: "emerald" }
+        };
+
+        // Pre-populated PNR database (plus dynamically added bookings)
+        const BOOKINGS_DB = {
+            "SV8492": {
+                pnr: "SV8492",
+                lastName: "SHARMA",
+                firstName: "AARAV",
+                flightNumber: "SV-101",
+                origin: "DEL",
+                destination: "LHR",
+                date: "2026-12-18",
+                depTime: "02:15",
+                arrTime: "07:15",
+                cabin: "Business",
+                seats: ["4A"],
+                aircraft: "Airbus A350-1000",
+                status: "Confirmed"
+            }
+        };
+
+        // App State
+        let state = {
+            tripType: 'round',
+            origin: 'DEL',
+            destination: 'LHR',
+            departDate: '',
+            returnDate: '',
+            adults: 1,
+            children: 0,
+            cabin: 'Economy',
+            selectedFlight: null,
+            selectedSeats: [],
+            passenger: { firstName: '', lastName: '', email: '', phone: '' },
+            loggedInUser: null
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set default dates (tomorrow & +7 days)
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 3);
+            const nextWeek = new Date(today);
+            nextWeek.setDate(nextWeek.getDate() + 10);
+
+            const formatDate = (d) => d.toISOString().split('T')[0];
+            document.getElementById('depart-date').value = formatDate(tomorrow);
+            document.getElementById('depart-date').min = formatDate(today);
+            document.getElementById('return-date').value = formatDate(nextWeek);
+            document.getElementById('return-date').min = formatDate(tomorrow);
+            document.getElementById('status-date').value = formatDate(today);
+
+            state.departDate = formatDate(tomorrow);
+            state.returnDate = formatDate(nextWeek);
+
+            // Render initial sections
+            renderDestinations('All');
+            selectCabinShowcase('First Class');
+            lucide.createIcons();
+
+            // Close passenger popover on outside click
+            document.addEventListener('click', (e) => {
+                const popover = document.getElementById('pax-popover');
+                const trigger = document.getElementById('pax-cabin-trigger');
+                if (popover && !popover.contains(e.target) && !trigger.contains(e.target)) {
+                    popover.classList.add('hidden');
+                }
+            });
+        });
+
+        // ==================== TOAST NOTIFICATION HELPER ====================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-navy-900 text-white border-gold-500/50',
+                success: 'bg-emerald-900 text-white border-emerald-400',
+                error: 'bg-rose-900 text-white border-rose-400'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-sm font-medium flex items-center gap-2.5 animate-slide-up ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : type === 'success' ? 'check-circle-2' : 'sparkles'}" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ==================== NAVIGATION & WIDGET TABS ====================
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function switchWidgetTab(tab) {
+            ['book', 'manage', 'status'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tab) {
+                    btn.classList.add('border-gold-500', 'text-navy-900', 'bg-white');
+                    btn.classList.remove('border-transparent', 'text-slate-500');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('border-gold-500', 'text-navy-900', 'bg-white');
+                    btn.classList.add('border-transparent', 'text-slate-500');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function setTripType(type) {
+            state.tripType = type;
+            const roundBtn = document.getElementById('trip-round');
+            const onewayBtn = document.getElementById('trip-oneway');
+            const returnContainer = document.getElementById('return-date-container');
+
+            if (type === 'round') {
+                roundBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all';
+                onewayBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all';
+                returnContainer.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                onewayBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all';
+                roundBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all';
+                returnContainer.classList.add('opacity-40', 'pointer-events-none');
+            }
+        }
+
+        function swapAirports() {
+            const originEl = document.getElementById('origin-select');
+            const destEl = document.getElementById('destination-select');
+            const temp = originEl.value;
+            originEl.value = destEl.value;
+            destEl.value = temp;
+            showToast(`Swapped route to ${originEl.value} → ${destEl.value}`);
+        }
+
+        function togglePaxPopover() {
+            document.getElementById('pax-popover').classList.toggle('hidden');
+        }
+
+        function updatePax(type, delta) {
+            if (type === 'adults') {
+                state.adults = Math.min(6, Math.max(1, state.adults + delta));
+                document.getElementById('adults-count').textContent = state.adults;
+            } else {
+                state.children = Math.min(4, Math.max(0, state.children + delta));
+                document.getElementById('children-count').textContent = state.children;
+            }
+            updatePaxSummary();
+        }
+
+        function setCabinClass(cabin) {
+            state.cabin = cabin;
+            document.querySelectorAll('.cabin-opt').forEach(btn => {
+                const label = btn.textContent.trim();
+                const matches = (cabin === 'Premium Economy' && label === 'Premium Eco') || label === cabin;
+                if (matches) {
+                    btn.className = 'cabin-opt px-3 py-2 rounded-xl text-xs font-semibold border border-navy-900 bg-navy-900 text-white text-left';
+                } else {
+                    btn.className = 'cabin-opt px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-700 hover:border-navy-900 text-left';
+                }
+            });
+            updatePaxSummary();
+        }
+
+        function updatePaxSummary() {
+            const total = state.adults + state.children;
+            const guestLabel = total === 1 ? '1 Guest' : `${total} Guests`;
+            document.getElementById('pax-cabin-summary').textContent = `${guestLabel}, ${state.cabin}`;
+        }
+
+        // ==================== DESTINATIONS FILTER & QUICK BOOK ====================
+        function renderDestinations(region) {
+            const grid = document.getElementById('destinations-grid');
+            const filtered = region === 'All' 
+                ? DESTINATIONS_DATA 
+                : DESTINATIONS_DATA.filter(d => d.region === region);
+
+            grid.innerHTML = filtered.map(dest => `
+                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="${dest.image}" 
+                             onerror="this.src='https://placehold.co/600x400/0A1628/D4AF37?text=${dest.city}'"
+                             alt="${dest.city}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-navy-950/80 backdrop-blur-md text-gold-400 text-[11px] font-semibold border border-gold-500/30">
+                            ${dest.tag}
+                        </span>
+                        <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between text-white">
+                            <div>
+                                <p class="text-xs text-slate-300">${dest.country}</p>
+                                <h3 class="text-xl font-bold">${dest.city}</h3>
+                            </div>
+                            <span class="text-xs font-mono bg-white/20 backdrop-blur-md px-2 py-1 rounded-lg">${dest.code}</span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-4">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i> ${dest.duration}</span>
+                            <span>Economy from</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                            <div>
+                                <span class="text-2xl font-bold text-navy-900">$${dest.price}</span>
+                                <span class="text-xs text-slate-400">/person</span>
+                            </div>
+                            <button onclick="quickBookDestination('${dest.code}')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-gold-500 text-white hover:text-navy-950 text-xs font-bold transition-colors flex items-center gap-1.5">
+                                <span>Quick Book</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterDestinations(region) {
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                const isSelected = (region === 'All' && btn.textContent.includes('All')) ||
+                                   (region === 'Asia' && btn.textContent.includes('Asia')) ||
+                                   btn.textContent.trim() === region;
+                if (isSelected) {
+                    btn.className = 'region-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-all';
+                } else {
+                    btn.className = 'region-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all';
+                }
+            });
+            renderDestinations(region);
+        }
+
+        function quickBookDestination(destCode) {
+            const originSelect = document.getElementById('origin-select');
+            const destSelect = document.getElementById('destination-select');
+            if (originSelect.value === destCode) {
+                originSelect.value = destCode === 'DEL' ? 'BOM' : 'DEL';
+            }
+            destSelect.value = destCode;
+            document.getElementById('booking-widget').scrollIntoView({ behavior: 'smooth' });
+            switchWidgetTab('book');
+            showToast(`Destination set to ${AIRPORTS[destCode].city} (${destCode})`, 'success');
+        }
+
+        // ==================== FLEET & CABIN SHOWCASE ====================
+        function selectCabinShowcase(cabinName) {
+            document.querySelectorAll('.showcase-tab').forEach(btn => {
+                if (btn.textContent.includes(cabinName)) {
+                    btn.className = 'showcase-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-gold-500 text-navy-950 transition-all shadow-lg shadow-gold-500/20';
+                } else {
+                    btn.className = 'showcase-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition-all';
+                }
+            });
+
+            const data = CABIN_SHOWCASE_DATA[cabinName];
+            const card = document.getElementById('cabin-showcase-card');
+            card.innerHTML = `
+                <div class="lg:col-span-6 relative min-h-[280px] sm:min-h-[380px]">
+                    <img src="${data.image}" 
+                         onerror="this.src='https://placehold.co/800x600/112240/D4AF37?text=${cabinName}'"
+                         alt="${data.title}" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent lg:hidden"></div>
+                </div>
+                <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-semibold mb-3">
+                            <span>${cabinName}</span>
+                            <span>•</span>
+                            <span>${data.aircraft}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">${data.title}</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">${data.subtitle}</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 mb-6">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400">Seat Dimensions</p>
+                                <p class="text-sm font-bold text-white mt-0.5">${data.seatPitch}</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400">Allowance</p>
+                                <p class="text-sm font-bold text-white mt-0.5">${data.baggage}</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 mb-8">
+                            ${data.perks.map(p => `
+                                <li class="flex items-center gap-2.5 text-sm text-slate-200">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                                    <span>${p}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <button onclick="bookSpecificCabin('${cabinName}')" class="w-full sm:w-auto self-start px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <span>Experience ${cabinName}</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function bookSpecificCabin(cabinName) {
+            setCabinClass(cabinName);
+            document.getElementById('booking-widget').scrollIntoView({ behavior: 'smooth' });
+            switchWidgetTab('book');
+            showToast(`Cabin class set to ${cabinName}`);
+        }
+
+        // ==================== FLIGHT SEARCH & MULTI-STEP CHECKOUT FLOW ====================
+        function handleFlightSearch(e) {
+            e.preventDefault();
+            const origin = document.getElementById('origin-select').value;
+            const destination = document.getElementById('destination-select').value;
+
+            if (origin === destination) {
+                showToast("Origin and destination airports cannot be the same.", "error");
+                return;
+            }
+
+            state.origin = origin;
+            state.destination = destination;
+            state.departDate = document.getElementById('depart-date').value;
+            state.returnDate = document.getElementById('return-date').value;
+            state.selectedSeats = [];
+
+            openBookingModal();
+            renderStep1Flights();
+        }
+
+        function openBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            const totalGuests = state.adults + state.children;
+            document.getElementById('modal-route-badge').textContent = `${state.origin} → ${state.destination} (${state.tripType === 'round' ? 'Round Trip' : 'One Way'})`;
+            document.getElementById('modal-meta-badge').textContent = `${totalGuests} Guest${totalGuests > 1 ? 's' : ''} • ${state.cabin} • ${state.departDate}`;
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateModalStepIndicator(activeStep, title) {
+            document.getElementById('modal-step-title').textContent = title;
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`step-ind-${i}`);
+                const circle = el.querySelector('span');
+                if (i < activeStep) {
+                    el.className = 'flex items-center gap-1.5 text-emerald-700';
+                    circle.className = 'w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]';
+                    circle.textContent = '✓';
+                } else if (i === activeStep) {
+                    el.className = 'flex items-center gap-1.5 text-navy-900 font-bold';
+                    circle.className = 'w-5 h-5 rounded-full bg-navy-900 text-white flex items-center justify-center text-[10px]';
+                    circle.textContent = i;
+                } else {
+                    el.className = 'flex items-center gap-1.5 text-slate-400';
+                    circle.className = 'w-5 h-5 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center text-[10px]';
+                    circle.textContent = i;
+                }
+            }
+        }
+
+        // STEP 1: FLIGHT RESULTS
+        function renderStep1Flights() {
+            updateModalStepIndicator(1, "Select Your Outbound Flight");
+            const mult = CABIN_MULTIPLIERS[state.cabin] || 1;
+            const tripMult = state.tripType === 'round' ? 1.85 : 1;
+            const baseFare = 380;
+
+            const flights = [
+                { id: "SV-101", dep: "02:15", arr: "07:15", duration: "9h 30m", stops: "Non-stop", aircraft: "Airbus A350-1000", price: Math.round(baseFare * mult * tripMult), badge: "Best Value" },
+                { id: "SV-309", dep: "14:20", arr: "19:35", duration: "9h 45m", stops: "Non-stop", aircraft: "Boeing 787-9 Dreamliner", price: Math.round((baseFare + 55) * mult * tripMult), badge: "Daylight Flight" },
+                { id: "SV-812", dep: "21:45", arr: "05:10", duration: "11h 55m", stops: "1 Stop (DXB)", aircraft: "Airbus A350 / A321XLR", price: Math.round((baseFare - 45) * mult * tripMult), badge: "Saver Fare" }
+            ];
+
+            const body = document.getElementById('booking-modal-body');
+            body.innerHTML = `
+                <div class="space-y-4">
+                    ${flights.map(f => `
+                        <div class="p-5 rounded-2xl border border-slate-200 hover:border-gold-500 bg-white shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2.5 mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-navy-900 text-gold-400 text-xs font-bold">${f.id}</span>
+                                    <span class="text-xs text-slate-500 font-medium">${f.aircraft}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">${f.badge}</span>
+                                </div>
+                                <div class="flex items-center gap-4 sm:gap-8">
+                                    <div>
+                                        <p class="text-2xl font-bold text-navy-900">${f.dep}</p>
+                                        <p class="text-xs font-semibold text-slate-500">${state.origin}</p>
+                                    </div>
+                                    <div class="flex-1 max-w-[160px] text-center">
+                                        <p class="text-[11px] text-slate-400 font-medium mb-1">${f.duration}</p>
+                                        <div class="relative flex items-center justify-center">
+                                            <div class="h-px bg-slate-300 w-full"></div>
+                                            <i data-lucide="plane" class="w-4 h-4 text-gold-600 mx-1 shrink-0"></i>
+                                            <div class="h-px bg-slate-300 w-full"></div>
+                                        </div>
+                                        <p class="text-[11px] text-emerald-600 font-semibold mt-1">${f.stops}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl font-bold text-navy-900">${f.arr}</p>
+                                        <p class="text-xs font-semibold text-slate-500">${state.destination}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sm:text-right pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100 flex sm:flex-col items-center sm:items-end justify-between">
+                                <div>
+                                    <p class="text-xs text-slate-400">${state.cabin}</p>
+                                    <p class="text-2xl font-bold text-navy-900">$${f.price}</p>
+                                    <p class="text-[11px] text-slate-400">per guest</p>
+                                </div>
+                                <button onclick='selectFlightForSeats(${JSON.stringify(f)})' class="mt-0 sm:mt-3 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-gold-500 text-white hover:text-navy-950 text-xs font-bold transition-colors">
+                                    Select Flight
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function selectFlightForSeats(flight) {
+            state.selectedFlight = flight;
+            state.selectedSeats = [];
+            renderStep2Seats();
+        }
+
+        // STEP 2: INTERACTIVE SEAT MAP
+        function renderStep2Seats() {
+            const totalGuests = state.adults + state.children;
+            updateModalStepIndicator(2, `Select ${totalGuests} Seat${totalGuests > 1 ? 's' : ''} (${state.cabin})`);
+
+            const occupiedSeats = ['1A', '2D', '3C', '4B', '5E', '6A', '7F', '8C'];
+            const rows = [1, 2, 3, 4, 5, 6, 7, 8];
+            const cols = ['A', 'B', 'C', 'AISLE', 'D', 'E', 'F'];
+
+            const body = document.getElementById('booking-modal-body');
+            body.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                    <!-- Aircraft Fuselage Seat Map -->
+                    <div class="md:col-span-7 bg-slate-100 p-5 rounded-3xl border border-slate-200 flex flex-col items-center">
+                        <div class="w-full max-w-xs bg-white rounded-t-[60px] rounded-b-3xl p-5 border border-slate-200 shadow-inner">
+                            <div class="text-center pb-4 mb-4 border-b border-slate-100">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Cockpit • ${state.selectedFlight.aircraft}</span>
+                            </div>
+
+                            <!-- Column Headers -->
+                            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slate-400 mb-2">
+                                <span>A</span><span>B</span><span>C</span><span></span><span>D</span><span>E</span><span>F</span>
+                            </div>
+
+                            <!-- Seat Rows -->
+                            <div class="space-y-2">
+                                ${rows.map(r => `
+                                    <div class="grid grid-cols-7 gap-1.5 items-center">
+                                        ${cols.map(c => {
+                                            if (c === 'AISLE') {
+                                                return `<span class="text-center text-[10px] font-semibold text-slate-400">${r}</span>`;
+                                            }
+                                            const seatId = `${r}${c}`;
+                                            const isOccupied = occupiedSeats.includes(seatId);
+                                            const isSelected = state.selectedSeats.includes(seatId);
+                                            let btnClass = "h-8 rounded-lg text-[11px] font-bold transition-all ";
+                                            if (isOccupied) {
+                                                btnClass += "bg-slate-200 text-slate-400 cursor-not-allowed";
+                                            } else if (isSelected) {
+                                                btnClass += "bg-gold-500 text-navy-950 ring-2 ring-navy-900 scale-105 shadow-sm";
+                                            } else {
+                                                btnClass += "bg-navy-900/10 hover:bg-navy-900 hover:text-white text-navy-900";
+                                            }
+                                            return `<button type="button" ${isOccupied ? 'disabled' : ''} onclick="toggleSeat('${seatId}')" class="${btnClass}">${seatId}</button>`;
+                                        }).join('')}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="flex items-center gap-4 mt-4 text-xs text-slate-600">
+                            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-navy-900/15 inline-block"></span> Available</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-gold-500 inline-block"></span> Selected</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Occupied</span>
+                        </div>
+                    </div>
+
+                    <!-- Summary & Continue -->
+                    <div class="md:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                        <h4 class="font-bold text-navy-900">Seat Selection Summary</h4>
+                        <p class="text-xs text-slate-500">Please choose <strong class="text-navy-900">${totalGuests}</strong> seat(s) to proceed.</p>
+                        
+                        <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                            <p class="text-xs text-slate-400 mb-1">Selected Seats</p>
+                            <p class="text-base font-bold text-navy-900">
+                                ${state.selectedSeats.length > 0 ? state.selectedSeats.join(', ') : 'None selected yet'}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between text-sm pt-2 border-t border-slate-200">
+                            <span class="text-slate-600">Total Fare (${totalGuests}x)</span>
+                            <span class="text-xl font-bold text-navy-900">$${state.selectedFlight.price * totalGuests}</span>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="button" onclick="renderStep1Flights()" class="px-4 py-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">
+                                Back
+                            </button>
+                            <button type="button" onclick="proceedToPassengerDetails()" class="flex-1 py-3 px-4 rounded-xl bg-navy-900 hover:bg-gold-500 text-white hover:text-navy-950 text-xs font-bold transition-colors">
+                                Continue to Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleSeat(seatId) {
+            const totalGuests = state.adults + state.children;
+            const idx = state.selectedSeats.indexOf(seatId);
+            if (idx > -1) {
+                state.selectedSeats.splice(idx, 1);
+            } else {
+                if (state.selectedSeats.length >= totalGuests) {
+                    state.selectedSeats.shift();
+                }
+                state.selectedSeats.push(seatId);
+            }
+            renderStep2Seats();
+        }
+
+        function proceedToPassengerDetails() {
+            const totalGuests = state.adults + state.children;
+            if (state.selectedSeats.length < totalGuests) {
+                showToast(`Please select ${totalGuests} seat(s) before continuing.`, "error");
+                return;
+            }
+            renderStep3Passenger();
+        }
+
+        // STEP 3: PASSENGER DETAILS & PAYMENT
+        function renderStep3Passenger() {
+            updateModalStepIndicator(3, "Primary Passenger & Checkout");
+            const totalGuests = state.adults + state.children;
+            const totalAmount = state.selectedFlight.price * totalGuests;
+
+            const body = document.getElementById('booking-modal-body');
+            body.innerHTML = `
+                <form onsubmit="completeBooking(event)" class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div class="md:col-span-7 space-y-4">
+                        <h4 class="font-bold text-navy-900 text-sm uppercase tracking-wider">Primary Traveler Details</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">First Name</label>
+                                <input type="text" id="pax-fname" required placeholder="e.g. Aarav" value="${state.loggedInUser ? 'Aarav' : ''}" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Last Name</label>
+                                <input type="text" id="pax-lname" required placeholder="e.g. Sharma" value="${state.loggedInUser ? 'Sharma' : ''}" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Email for E-Ticket</label>
+                                <input type="email" id="pax-email" required placeholder="traveler@example.com" value="aarav.sharma@example.com" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Mobile Number</label>
+                                <input type="tel" id="pax-phone" required placeholder="+91 98765 43210" value="+91 98765 43210" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center gap-3 text-xs text-amber-900">
+                            <i data-lucide="award" class="w-5 h-5 text-gold-600 shrink-0"></i>
+                            <span>You will earn <strong>+${Math.round(totalAmount * 4.5)} VistaClub Miles</strong> upon completing this booking.</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5 bg-navy-950 text-white p-6 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">Itinerary Summary</span>
+                            <h4 class="text-xl font-bold mt-1">${state.origin} → ${state.destination}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">${state.selectedFlight.id} • ${state.departDate}</p>
+                            
+                            <div class="mt-4 pt-4 border-t border-white/10 space-y-2 text-xs">
+                                <div class="flex justify-between"><span class="text-slate-400">Cabin Class</span><span class="font-semibold">${state.cabin}</span></div>
+                                <div class="flex justify-between"><span class="text-slate-400">Assigned Seats</span><span class="font-semibold text-gold-400">${state.selectedSeats.join(', ')}</span></div>
+                                <div class="flex justify-between"><span class="text-slate-400">Guests</span><span class="font-semibold">${totalGuests}</span></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10">
+                            <div class="flex items-baseline justify-between mb-4">
+                                <span class="text-xs text-slate-400">Total Payable</span>
+                                <span class="text-2xl font-bold text-gold-400">$${totalAmount}</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="renderStep2Seats()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Back</button>
+                                <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold uppercase tracking-wider shadow-lg shadow-gold-500/20">
+                                    Confirm & Issue Ticket
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            `;
+            lucide.createIcons();
+        }
+
+        // STEP 4: INSTANT BOARDING PASS PREVIEW
+        function completeBooking(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('pax-fname').value.trim().toUpperCase();
+            const lastName = document.getElementById('pax-lname').value.trim().toUpperCase();
+            const newPnr = "SV" + Math.floor(1000 + Math.random() * 9000);
+
+            const bookingRecord = {
+                pnr: newPnr,
+                lastName: lastName,
+                firstName: firstName,
+                flightNumber: state.selectedFlight.id,
+                origin: state.origin,
+                destination: state.destination,
+                date: state.departDate,
+                depTime: state.selectedFlight.dep,
+                arrTime: state.selectedFlight.arr,
+                cabin: state.cabin,
+                seats: [...state.selectedSeats],
+                aircraft: state.selectedFlight.aircraft,
+                status: "Confirmed"
+            };
+
+            BOOKINGS_DB[newPnr] = bookingRecord;
+            document.getElementById('manage-pnr').value = newPnr;
+            document.getElementById('manage-lastname').value = lastName;
+
+            updateModalStepIndicator(4, "Booking Confirmed • Digital Boarding Pass");
+            showToast(`Booking ${newPnr} confirmed! Saved to Manage Booking.`, "success");
+
+            const body = document.getElementById('booking-modal-body');
+            body.innerHTML = `
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-2">
+                            <i data-lucide="check" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-navy-900">Your Journey Awaits, ${firstName}!</h4>
+                        <p class="text-xs text-slate-500">Booking Reference (PNR): <strong class="text-navy-900 font-mono text-sm">${newPnr}</strong></p>
+                    </div>
+
+                    <!-- Luxury Boarding Pass Card -->
+                    <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+                        <!-- Top Gold/Navy Header -->
+                        <div class="bg-navy-950 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="plane" class="w-5 h-5 text-gold-400 -rotate-45"></i>
+                                <span class="font-serif font-bold tracking-wide">SkyVista Airlines</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-bold uppercase">${bookingRecord.cabin}</span>
+                        </div>
+
+                        <!-- Main Pass Body -->
+                        <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                            <div class="sm:col-span-8 space-y-5">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-3xl font-bold text-navy-900">${bookingRecord.origin}</p>
+                                        <p class="text-xs text-slate-500">${AIRPORTS[bookingRecord.origin].city}</p>
+                                    </div>
+                                    <div class="flex-1 px-4 text-center">
+                                        <i data-lucide="plane" class="w-5 h-5 text-gold-600 mx-auto"></i>
+                                        <p class="text-[11px] font-mono text-slate-400 mt-1">${bookingRecord.flightNumber}</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-3xl font-bold text-navy-900">${bookingRecord.destination}</p>
+                                        <p class="text-xs text-slate-500">${AIRPORTS[bookingRecord.destination].city}</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-3 pt-4 border-t border-dashed border-slate-200 text-xs">
+                                    <div>
+                                        <p class="text-slate-400 uppercase text-[10px]">Passenger</p>
+                                        <p class="font-bold text-navy-900 truncate">${firstName} ${lastName}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-400 uppercase text-[10px]">Date & Boarding</p>
+                                        <p class="font-bold text-navy-900">${bookingRecord.date} • ${bookingRecord.depTime}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-400 uppercase text-[10px]">Seat(s)</p>
+                                        <p class="font-bold text-gold-600 text-sm">${bookingRecord.seats.join(', ')}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Stub / QR Code Visual -->
+                            <div class="sm:col-span-4 sm:border-l sm:border-dashed sm:border-slate-300 sm:pl-6 flex flex-col items-center justify-center text-center">
+                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 mb-2">
+                                    <i data-lucide="qr-code" class="w-20 h-20 text-navy-900"></i>
+                                </div>
+                                <span class="font-mono text-xs font-bold tracking-widest text-navy-900">${newPnr}</span>
+                                <span class="text-[10px] text-slate-400">Terminal ${AIRPORTS[bookingRecord.origin].terminal}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-center gap-3">
+                        <button onclick="closeBookingModal()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
+                            Done & Return to Home
+                        </button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // ==================== MANAGE BOOKING & FLIGHT STATUS HANDLERS ====================
+        function handleManageLookup(e) {
+            e.preventDefault();
+            const pnr = document.getElementById('manage-pnr').value.trim().toUpperCase();
+            const lastName = document.getElementById('manage-lastname').value.trim().toUpperCase();
+            const resultBox = document.getElementById('manage-result');
+
+            const booking = BOOKINGS_DB[pnr];
+            if (!booking || booking.lastName !== lastName) {
+                showToast("No matching booking found. Try PNR SV8492 & Last Name SHARMA.", "error");
+                resultBox.classList.add('hidden');
+                return;
+            }
+
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">${booking.status}</span>
+                            <span class="text-xs font-mono font-bold text-navy-900">PNR: ${booking.pnr}</span>
+                            <span class="text-xs text-slate-500">• ${booking.cabin}</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-navy-900">
+                            ${AIRPORTS[booking.origin].city} (${booking.origin}) → ${AIRPORTS[booking.destination].city} (${booking.destination})
+                        </h4>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Traveler: <strong>${booking.firstName} ${booking.lastName}</strong> • Flight <strong>${booking.flightNumber}</strong> on <strong>${booking.date}</strong> • Seat(s): <strong class="text-gold-600">${booking.seats.join(', ')}</strong>
+                        </p>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="showToast('E-Ticket PDF sent to registered email!', 'success')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-gold-500 text-white hover:text-navy-950 text-xs font-bold transition-colors">
+                            Download E-Ticket
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleStatusLookup(e) {
+            e.preventDefault();
+            const flightCode = document.getElementById('status-flight-select').value;
+            const info = FLIGHT_STATUS_DB[flightCode];
+            const resultBox = document.getElementById('status-result');
+
+            const badgeColors = {
+                emerald: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+                amber: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+                sky: "bg-sky-500/20 text-sky-300 border-sky-500/40"
+            };
+
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-lg font-bold text-gold-400">${info.number}</span>
+                            <span class="px-3 py-0.5 rounded-full text-xs font-bold border ${badgeColors[info.color]}">${info.status}</span>
+                            <span class="text-xs text-slate-400">${info.aircraft}</span>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div>
+                                <p class="text-2xl font-bold">${info.from} <span class="text-sm font-normal text-slate-300">${info.depEst}</span></p>
+                                <p class="text-xs text-slate-400">${AIRPORTS[info.from].city} • Gate ${info.gate}</p>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-gold-400"></i>
+                            <div>
+                                <p class="text-2xl font-bold">${info.to} <span class="text-sm font-normal text-slate-300">${info.arrEst}</span></p>
+                                <p class="text-xs text-slate-400">${AIRPORTS[info.to].city} • Terminal ${AIRPORTS[info.to].terminal}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-300 bg-white/5 p-3 rounded-xl border border-white/10">
+                        <p class="text-slate-400">Baggage Belt</p>
+                        <p class="font-bold text-white text-sm mt-0.5">Carousel 04</p>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // ==================== LOYALTY MODAL HANDLERS ====================
+        function openLoyaltyModal() {
+            document.getElementById('loyalty-modal').classList.remove('hidden');
+        }
+
+        function closeLoyaltyModal() {
+            document.getElementById('loyalty-modal').classList.add('hidden');
+        }
+
+        function handleLoyaltyLogin(e) {
+            e.preventDefault();
+            const userVal = document.getElementById('loyalty-user').value.trim();
+            state.loggedInUser = userVal;
+            document.getElementById('loyalty-btn-text').textContent = "Gold Tier • 48,500 Miles";
+            closeLoyaltyModal();
+            showToast(`Welcome back to VistaClub, ${userVal}!`, "success");
+        }
+    </script>
+</body>
+</html>
